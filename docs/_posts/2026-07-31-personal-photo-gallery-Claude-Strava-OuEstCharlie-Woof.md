@@ -27,11 +27,10 @@ Below the prompt box, click on "Folder or project", select the folder in which t
   <source src="{{ '/assets/Claude+Strava+Woof/CreateYourPhotoGallery_ClaudeStravaWoof.mp4' | relative_url }}" type="video/mp4">
 </video>
 
-
 ## Sort the photos with Claude and Strava
 
 Strava will supply the activity data used to auto-caption and organize your photos. Strava is added to Claude through a connector. Assuming you have a subscription with Strava, from the "Customize" section of the Claude settings, select the "Connectors" tab and search or add (depending on the Claude Desktop version) the Strava connector from the marketplace. You will need to log into Strava with your credentials.
- 
+
 You may prompt the photo reorganization as follow, adapt to your taste:
 
 >I would like to sort the pictures in the project folders by date and also add a description.

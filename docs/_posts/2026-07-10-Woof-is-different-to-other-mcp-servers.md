@@ -69,9 +69,9 @@ Every fact Woof learns about a photo — tags, ratings, description, GPS, camera
 
 ## Where Woof Still Trails
 
-Woof V1 only supports local and mounted drives. Competitors already run against a real, hosted or self-hosted multi-user server — a legitimate advantage if your library lives there. 
+Woof V1 only supports local and mounted drives. Competitors already run against a real, hosted or self-hosted multi-user server — a legitimate advantage if your library lives there.
 
-While Woof's structured facets and full-text description search cover a lot of ground, it isn't CLIP-style visual semantic search. "Sunset at the beach" only finds something if that language shows up in a tag, a keyword, or the description — most competitors search the actual pixel content of the photo. 
+While Woof's structured facets and full-text description search cover a lot of ground, it isn't CLIP-style visual semantic search. "Sunset at the beach" only finds something if that language shows up in a tag, a keyword, or the description — most competitors search the actual pixel content of the photo.
 
 Also, Woof is not editing the metadata yet: rating, commenting, grouping into albums of tags.
 

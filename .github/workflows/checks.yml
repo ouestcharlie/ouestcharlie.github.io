@@ -1,0 +1,55 @@
+# Quality checks for the blog in docs/. Deployment stays in pages.yml.
+# - On every push and pull request: Markdown lint, strict Jekyll build,
+#   front matter lint, internal links, anchors, images and scripts (html-proofer).
+# - Weekly and on demand: the same plus external links, which can fail because
+#   of a third-party site, so they don't block pushes.
+name: Blog checks
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docs
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint Markdown
+        uses: DavidAnson/markdownlint-cli2-action@v25
+        with:
+          config: .markdownlint-cli2.jsonc
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+          working-directory: docs
+      - name: Lint post front matter
+        run: ruby ../scripts/check_front_matter.rb .
+      - name: Build with Jekyll (strict front matter)
+        run: bundle exec jekyll build --strict_front_matter
+        env:
+          JEKYLL_ENV: production
+      - name: Check internal links, anchors and images
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        run: bundle exec htmlproofer _site --disable-external --ignore-empty-mailto
+      - name: Check internal and external links
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        # 429/999: rate limiting or bot blocking (e.g. LinkedIn), not a broken link.
+        # External anchors are skipped: GitHub builds them with JavaScript.
+        run: >-
+          bundle exec htmlproofer _site --ignore-empty-mailto --no-check-external-hash
+          --ignore-status-codes "429,999"
+          --ignore-urls "/^https:\/\/ouestcharlie\.github\.io/"

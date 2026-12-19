@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "How to install and first steps with OuEstCharlie Woof"
-description: "Install OuEstCharlie Woof as a plugin in Claude Cowork or VS Code Copilot, or manually in Goose and other assistants, then register, index and browse your photo library."
+description: "Install OuEstCharlie Woof as a plugin in Claude Cowork or VS Code Copilot, or manually in Goose and other harnesses, then do your first steps with Woof."
 date: 2026-04-01
 last_modified_at: 2026-12-19
 image: /assets/screenshot_rockclimbing_preview-landscape_2026-10-14.jpg
@@ -87,11 +87,12 @@ Restart Claude Desktop. Woof will appear as an MCP integration, and the gallery 
 Without plugins (i.e. without Option A), install the server alone:
 - From the command Palette (Ctrl+Shift+P or Cmd+Shift+P), select "MCP: Add Server..."
 - Simplest is using "Pip Package" install option
-   - Type in the Woof package name: "ouestcharlie-woof"
-   - Accept to confirm
-   - The entry point is woof-bridge (not woof as proposed by the prompt)
+  - Type in the Woof package name: "ouestcharlie-woof"
+  - Accept to confirm
+  - The entry point is woof-bridge (not woof as proposed by the prompt)
 
 The composed configuration should be:
+
 ```json
 {
 	"servers": {
@@ -113,12 +114,11 @@ The composed configuration should be:
 
 Check if woof-bridge is activated through the "MCP: List Servers" from the Command Palette.
 
-
 ### Add Woof Extension to Goose
 
 > **Reference:** [Goose MCP extensions documentation](https://goose-docs.ai/docs/getting-started/using-extensions/#mcp-servers)
 
-[Goose](https://github.com/block/goose) supports MCP servers via its extension system. 
+[Goose](https://github.com/block/goose) supports MCP servers via its extension system.
 
 Either add through the user interface as a Custom Extension:
 <p align="center"><img src="/assets/goose_custom_extensio_woof-0.16.png" alt="Setup Woof extension in Goose" height="360"></p>
@@ -198,8 +198,6 @@ Once indexing is complete, just ask:
 > *"How many photos do I have in Woof?"*
 
 The gallery panel will appear inline in your conversation with matching results. With the Woof plugin, requests like these go through its `browse-photos` skill, which looks up the tags, places and dates your library actually uses before searching.
-
-
 
 <p align="center"><video controls width="100%" poster="{{ '/assets/OuEstCharlieWoof_2026-09-01.jpg' | relative_url }}">
   <source src="{{ '/assets/2026-09-05_Short Woof Index+Search+Browse+Sort+Enrich.mp4' | relative_url }}" type="video/mp4">

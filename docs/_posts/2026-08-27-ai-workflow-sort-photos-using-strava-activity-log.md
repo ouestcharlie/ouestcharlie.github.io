@@ -37,14 +37,13 @@ file and point Claude at it instead. Each activity needs a start time, end time,
 name and sport type; distance, elevation and duration only change how the
 caption reads.
 
-
 <video controls width="100%" poster="{{ '/assets/Claude+Strava+WoofSkill/sort-enrich-photos-with-claude-strava-woof.jpg' | relative_url }}">
   <source src="{{ '/assets/Claude+Strava+WoofSkill/sort-enrich-photos-with-claude-strava-woof.mp4' | relative_url }}" type="video/mp4">
 </video>
 
 ## A word on sidecars
 
-The photo will be enriched with descriptions and tags. This metadata lives in **sidecars**. 
+The photo will be enriched with descriptions and tags. This metadata lives in **sidecars**.
 A sidecar is a small text file that sits
 beside each photo. Adding a `.xmp` file next to `skiday1.jpg` doesn't touch
 `skiday1.jpg` itself, which is why this is safe. And because the information
@@ -76,7 +75,7 @@ From the AI Assistant (Claude Cowork or VS Code chat), add to the project the li
 
 Then invoke the skill from the prompt:
 
->  /woof-photo-workflows:sort-enrich-photos-strava 
+> /woof-photo-workflows:sort-enrich-photos-strava
 
 It will first ask to index the library, and then start the analysis.
 
@@ -88,7 +87,7 @@ Once it's done, confirm the indexing is complete. The AI assistant will fetch St
 
 ## Answer questions and review plan
 
-Based on the findings in your activity log and the local photos, the AI assistant might ask you questions 
+Based on the findings in your activity log and the local photos, the AI assistant might ask you questions
 to clarify your decisions, including the naming of the folder.
 
 **Commutes should be left out, and you'll be asked.** If you log rides to work
@@ -100,7 +99,7 @@ told.
 
 **Photos just outside the window still count.** People photograph the trailhead
 before starting the watch and the car park after stopping it. A tolerance of
-about 30 minutes catches them. 
+about 30 minutes catches them.
 
 **Most photos won't match, and that's fine.** A camera roll is mostly family and
 home. Around 15% matching is normal. If nearly everything matches, the tolerance

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Step by Step Install of OuEstCharlie Woof in Claude Desktop"
-description: "Screenshot walkthrough: install Woof in Claude Desktop as a plugin (Cowork) or a desktop extension (Chat), register and index a photo library, run a first search, and fix common install issues."
+description: "Screenshot walkthrough: install Woof in Claude Desktop as a plugin (Cowork) or an extension (Chat), initialize the photo library, and run a first search."
 date: 2026-05-13
 last_modified_at: 2026-12-19
 image: /assets/ClaudeHowTo/016.png
@@ -10,7 +10,7 @@ redirect_from:
   - /ouestcharlie/2026/05/13/claude-how-to-step-by-step/
 ---
 
-> ⚠️ Warning: the Woof plugin install (A) is currently broken. Claude never shows the Woof gallery when Woof is installed with the plugin. Until [issue #97](https://github.com/ouestcharlie/ouestcharlie-woof/issues/97) is fixed, install the [desktop extension (B)](#b-install-the-woof-desktop-extension-chat-tab) and use Woof in the Chat tab.
+> ⚠️ Warning: the Woof plugin install (A) is currently broken. Claude never shows the Woof gallery when Woof is installed with the plugin. Until [issue #97](https://github.com/ouestcharlie/ouestcharlie-woof/issues/97) is fixed, install the [desktop extension (B)]({{ site.baseurl }}{% post_url 2026-05-13-claude-how-to-step-by-step %}#b-install-the-woof-desktop-extension-chat-tab) and use Woof in the Chat tab.
 {: .oec-warning}
 
 [Woof](https://github.com/ouestcharlie/ouestcharlie-woof/) is the frontend to OuEstCharlie, a modern photo gallery integrated into Claude Desktop (and other AI assistants). Woof is an MCP app: it acts both as a connector between your photo library and Claude, and as a user interface for browsing photos. Metadata flows through Claude while gallery and photo files remain local to your machine.
@@ -198,7 +198,7 @@ grep woof-photo-workflows ~/Library/Logs/Claude/main.log
 
 A successful start looks like this:
 
-```
+```text
 [LocalMcpServerManager] Connecting to plugin:woof-photo-workflows:ouestcharlie-woof
 [LocalMcpServerManager] Using MCP server command: <path-to-uv-command>/uv ...
 [LocalMcpServerManager] Connected to plugin:woof-photo-workflows:ouestcharlie-woof (<N> tools)

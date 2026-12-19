@@ -22,7 +22,7 @@ you've had enough. In the process, photo are enriched with descriptions and tags
 
 **Woof, installed in your Assistant Desktop (Claude Desktop with license, VS Code Chat...)** — see
 [How to install and first steps with Woof]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %})
-or the [Step by Step Install of OuEstCharlie Woof in Claude Desktop]({{ site.baseurl }}{% post_url 2026-05-13-claude-how-to-step-by-step %}). 
+or the [Step by Step Install of OuEstCharlie Woof in Claude Desktop]({{ site.baseurl }}{% post_url 2026-05-13-claude-how-to-step-by-step %}).
 
 **The photo workflow skills**, which come with the Woof plugin (`woof-photo-workflows`):
 if you installed Woof as a plugin, you already have them. Otherwise see
@@ -30,7 +30,7 @@ if you installed Woof as a plugin, you already have them. Otherwise see
 
 ## A word on sidecars
 
-The photo will be enriched with descriptions and tags. This metadata lives in **sidecars**. 
+The photo will be enriched with descriptions and tags. This metadata lives in **sidecars**.
 A sidecar is a small text file that sits
 beside each photo. Adding a `.xmp` file next to `holiday.jpg` doesn't touch
 `holiday.jpg` itself, which is why this is safe. And because the information
@@ -62,7 +62,7 @@ From the AI Assistant (Claude Cowork or VS Code chat), add to the project the li
 
 Then invoke the skill from the prompt:
 
->  /woof-photo-workflows:sort-enrich-photos-interactive-clusters 
+> /woof-photo-workflows:sort-enrich-photos-interactive-clusters
 
 It will first ask to index the library, and then start the analysis.
 
