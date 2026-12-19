@@ -10,6 +10,9 @@ redirect_from:
   - /ouestcharlie/2026/05/13/claude-how-to-step-by-step/
 ---
 
+> ⚠️ Warning: the Woof plugin install (A) is currently broken. Claude never shows the Woof gallery when Woof is installed with the plugin. Until [issue #97](https://github.com/ouestcharlie/ouestcharlie-woof/issues/97) is fixed, install the [desktop extension (B)](#b-install-the-woof-desktop-extension-chat-tab) and use Woof in the Chat tab.
+{: .oec-warning}
+
 [Woof](https://github.com/ouestcharlie/ouestcharlie-woof/) is the frontend to OuEstCharlie, a modern photo gallery integrated into Claude Desktop (and other AI assistants). Woof is an MCP app: it acts both as a connector between your photo library and Claude, and as a user interface for browsing photos. Metadata flows through Claude while gallery and photo files remain local to your machine.
 
 > Updated in December 2026: Woof now installs as a Claude **plugin**, which brings the server and the photo workflow skills together. Screenshots are from Claude Desktop for macOS, November 2026. Claude's interface changes often, so yours may look slightly different.
