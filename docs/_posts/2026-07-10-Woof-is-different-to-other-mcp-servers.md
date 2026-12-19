@@ -38,7 +38,7 @@ None of them render a live, interactive photo gallery inside the AI conversation
 
 A note on that last column: the two Immich-backed servers need an API key for the user's **own self-hosted** Immich instance — a smaller trust boundary than handing OAuth credentials to a third-party cloud API, even though both count as "a credential the MCP server holds."
 
-Woof can combine many facets (date, rating, dimensions, orientation, tags, GPS, camera make/model/lens, ISO/aperture/shutter/focal length) and textual description. What it doesn't have yet is CLIP-style *visual* semantic search: finding a photo because it looks like a sunset, not because the word "sunset" appears somewhere in its tags or description. More on that below.
+Woof can combine many facets (date, rating, dimensions, aspect ratio (portrait, landscape, panorama), tags, GPS, camera make/model/lens, ISO/aperture/shutter/focal length) and textual description. What it doesn't have yet is CLIP-style *visual* semantic search: finding a photo because it looks like a sunset, not because the word "sunset" appears somewhere in its tags or description. More on that below.
 
 ---
 

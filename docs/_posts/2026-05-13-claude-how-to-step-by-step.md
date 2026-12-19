@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Step by Step Install of OuEstCharlie Woof in Claude Desktop"
-description: "Screenshot walkthrough: install Woof in Claude Desktop as a plugin (Cowork) or a desktop extension (Chat), register and index a photo library, run a first search, and fix common install issues."
+description: "Screenshot walkthrough: install Woof in Claude Desktop as a plugin (CoWork) or a desktop extension (Chat), register and index a photo library, run a first search, and fix common install issues."
 date: 2026-05-13
 last_modified_at: 2026-12-07
 image: /assets/ClaudeHowTo/016.png
@@ -30,17 +30,17 @@ Woof uses Python for the server, JavaScript for the gallery frontend, and Rust f
 
 ## Which install for you?
 
-Claude Desktop has two places where you can talk to Claude: the **Chat** tab and **Cowork**. A plugin's local server runs in Cowork, not in Chat, and plugins need a paid plan. So the install depends on where you use Woof:
+Claude Desktop has two places where you can talk to Claude: the **Chat** tab and **CoWork**. A plugin's local server runs in CoWork, not in Chat, and plugins need a paid plan. So the install depends on where you use Woof:
 
 | You use | Your Claude plan | Install |
 |---|---|---|
-| Cowork | Pro and above | **A. Plugin**: Woof and the photo workflow skills |
+| CoWork | Pro and above | **A. Plugin**: Woof and the photo workflow skills |
 | Chat tab | Any, Free included | **B. Desktop extension** (`.mcpb` file): Woof only |
 | Anything, if A or B fails | Any | **C. Configuration file** |
 
 Pick **one**. Installing Woof twice in the same app connects it twice (see [Check](#check-woof-is-connected-once)).
 
-## A. Install the Woof plugin (Cowork)
+## A. Install the Woof plugin (CoWork)
 
 The plugin is published in the `ouestcharlie` marketplace, which is the Woof GitHub repository.
 
@@ -79,7 +79,7 @@ Once installed, the Woof extension appears as enabled:
 
 {% include post-image.html src="/assets/ClaudeHowTo/003.png" alt="Woof extension is enabled in Claude Desktop" %}
 
-**Skills in the Chat tab:** the photo workflow skills come with the plugin (A). Skills from a plugin also load in Chat, but the plugin brings its own copy of Woof into Cowork. If you use both Chat and Cowork, install the plugin for Cowork and the extension for Chat, and expect Woof to be listed under both.
+**Skills in the Chat tab:** the photo workflow skills come with the plugin (A). Skills from a plugin also load in Chat, but the plugin brings its own copy of Woof into CoWork. If you use both Chat and CoWork, install the plugin for CoWork and the extension for Chat, and expect Woof to be listed under both.
 
 ## C. Configuration file (fallback)
 
@@ -105,7 +105,7 @@ If neither A nor B works, for example because your organization blocks extension
 
 ## Check Woof is connected once
 
-Open **Plugins** and filter on **Connectors**. Woof should be listed **once**. Two entries, for example "Desktop extension" and "Local dev", mean two copies of Woof: remove one. The only exception is a deliberate plugin (A) for Cowork plus extension (B) for Chat.
+Open **Plugins** and filter on **Connectors**. Woof should be listed **once**. Two entries, for example "Desktop extension" and "Local dev", mean two copies of Woof: remove one. The only exception is a deliberate plugin (A) for CoWork plus extension (B) for Chat.
 
 In **Settings** › **Desktop app** › **Extensions** › **Local MCP servers**, Woof's status should be **Running**.
 
@@ -130,7 +130,7 @@ Supported drive types are:
 
 Creating a library will require your confirmation.
 
-> It is recommended to allow only once for commands that modify your drive — such as *create library* and *index library*. For read-only commands like *list libraries*, *list search fields*, *search*, or *browse*, you can allow permanently.
+> It is recommended to allow only once for commands that modify your drive — such as *create library* and *index library*. For read-only commands like *list libraries*, *get summary*, *search*, or *browse*, you can allow permanently.
 
 {% include post-image.html src="/assets/ClaudeHowTo/012.png" alt="Allow creation of a Woof library in Claude Desktop" %}
 
@@ -168,7 +168,7 @@ You can now search and browse your library using Claude's prompt for queries, an
 
 **The first start times out.** On first launch, uv downloads Python 3.14 and Woof. Wait a minute, then restart Claude Desktop.
 
-**Woof works in Cowork but not in Chat (or the reverse).** Expected with a single install: the plugin (A) serves Cowork, the extension (B) serves Chat. See [Which install for you?](#which-install-for-you).
+**Woof works in CoWork but not in Chat (or the reverse).** Expected with a single install: the plugin (A) serves CoWork, the extension (B) serves Chat. See [Which install for you?](#which-install-for-you).
 
 **Plugins or extensions are greyed out or missing.** On Team and Enterprise plans, administrators can block desktop extensions and local MCP servers. Ask them, or use whichever path they allow.
 
