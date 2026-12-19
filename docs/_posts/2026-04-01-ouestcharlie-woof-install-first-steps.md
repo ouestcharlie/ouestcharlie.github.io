@@ -16,19 +16,15 @@ Woof comes with three skills: one to search your library and show the photos in 
 
 ## Prerequisites
 
-Woof is started by [Astral uv](https://docs.astral.sh/uv/getting-started/installation/) (commands `uv` and `uvx`), for every install option below. Install it once; on macOS: `brew install uv`.
+Woof is started by [Astral uv](https://docs.astral.sh/uv/getting-started/installation/) (commands `uv` and `uvx`), for every install option below. Claude Desktop ships its own uv and uses it for the Woof desktop extension (see the step by step post): nothing to install there. For the options below, install uv once; on macOS: `brew install uv`.
 
 System prerequisites (all install options):
 - **macOS**: `brew install inih brotli gettext` (required by pyexiv2 at runtime)
 - **Linux or Windows**: no extra steps
 
-## Option A — Woof plugin (recommended: Claude Cowork, VS Code)
+## Option A — Woof plugin (recommended: Claude Cowork, VS Code) {#woof-plugin}
 
 The plugin, named **woof-photo-workflows**, holds Woof and its skills. It is published in the marketplace `ouestcharlie/ouestcharlie-woof` (the Woof GitHub repository).
-
-### Install skill plugin (optional) {#install-skill-plugin-optional}
-
-The skills used to be a separate, optional plugin. They are now in the Woof plugin: installing it below gives you both.
 
 ### Claude Desktop (Cowork)
 
@@ -139,14 +135,29 @@ extensions:
     enabled: true
 ```
 
-**Skills in Goose:** Goose reads Agent Skills from `~/.agents/skills/`. Copy the folders in [`plugins/woof-photo-workflows/skills`](https://github.com/ouestcharlie/ouestcharlie-woof/tree/master/plugins/woof-photo-workflows/skills) there.
-
+For the photo workflow skills in Goose, see [Install the skills manually](#install-skills-manually).
 
 ### Other supported AI Assistants
 
 Other clients support MCP Apps, for example Codex.
 
 See the [MCP Extension Support Matrix](https://modelcontextprotocol.io/extensions/client-matrix)
+
+### Install the skills manually {#install-skills-manually}
+
+Option B connects the Woof server only. The three photo workflow skills come with the plugin (Option A), but they are plain [Agent Skills](https://agentskills.io): one folder each, with a `SKILL.md` file and, for the two sort workflows, a `scripts/` folder. Most assistants that support skills load them from a skills folder:
+
+1. Download the folders in [`plugins/woof-photo-workflows/skills`](https://github.com/ouestcharlie/ouestcharlie-woof/tree/master/plugins/woof-photo-workflows/skills) from the Woof repository.
+2. Copy the three folders, unchanged, into your assistant's skills folder. Keep the folder names: they must match the `name` in each `SKILL.md`.
+3. Restart the assistant, and check that the skills are listed.
+
+| Assistant | User skills folder | Documentation |
+|---|---|---|
+| Goose | `~/.agents/skills/` | [Using skills](https://goose-docs.ai/docs/guides/context-engineering/using-skills) |
+| Codex | `~/.agents/skills/` | [Agent Skills](https://developers.openai.com/codex/skills) |
+| Cursor | `~/.cursor/skills/` | [Agent Skills](https://cursor.com/docs/skills) |
+
+These copies don't update themselves: copy the folders again after a Woof release.
 
 ---
 

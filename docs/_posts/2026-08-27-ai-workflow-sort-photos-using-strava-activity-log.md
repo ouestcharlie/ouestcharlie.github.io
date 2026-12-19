@@ -5,7 +5,7 @@ description: "Let Claude match photo timestamps to your Strava hikes, rides and 
 date: 2026-08-27
 last_modified_at: 2026-08-31
 image: /assets/Claude+Strava+WoofSkill/woof_claude_strava_activity_log.png
-categories: [tutorial, workflow, CoWork, Strava]
+categories: [tutorial, workflow, Cowork, Strava]
 redirect_from:
   - /ouestcharlie/2026/08/27/ai-workflow-sort-photos-using-strava-activity-log/
 ---
@@ -21,7 +21,7 @@ into folders and caption them, without you naming anything.
 
 **The photo workflow skills**, which come with the Woof plugin (`woof-photo-workflows`):
 if you installed Woof as a plugin, you already have them. Otherwise see
-[Woof plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#install-skill-plugin-optional).
+[Woof plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#woof-plugin).
 
 **The [Strava MCP Connector](https://support.strava.com/en-us/articles/15401531-strava-mcp-connector)**,
 but only for the very last step, on your own photos. Everything before that
@@ -72,7 +72,7 @@ Register the library in Woof with the prompt:
 
 ## Set the folder context and invoke the skill
 
-From the AI Assistant (Claude CoWork or VSCode chat), add to the project the library directory on your computer.
+From the AI Assistant (Claude Cowork or VSCode chat), add to the project the library directory on your computer.
 
 Then invoke the skill from the prompt:
 
@@ -162,7 +162,7 @@ If nothing matches at all, check the eligibility question from the top of this
 page before blaming your photos. An unconnected activity log looks exactly like
 having no matching activities — both give zero results and no error.
 
-{% include post-image.html src="/assets/screenshot_2026-08-26_ClaudeCoWork_Woof-sort-enrich-strava.jpg" alt="Claude CoWork has correlated the Strava Activity Log with the photos and proposing a plan to sort and enrich photos" %}
+{% include post-image.html src="/assets/screenshot_2026-08-26_ClaudeCoWork_Woof-sort-enrich-strava.jpg" alt="Claude Cowork has correlated the Strava Activity Log with the photos and proposing a plan to sort and enrich photos" %}
 
 ## Tidying up
 

@@ -5,7 +5,7 @@ description: "Sort a camera roll with an AI workflow: group photos by day, name 
 date: 2026-08-26
 last_modified_at: 2026-08-26
 image: /assets/screenshot_vscode_2026-10-15.jpg
-categories: [tutorial, workflow, CoWork, VSCode]
+categories: [tutorial, workflow, Cowork, VSCode]
 redirect_from:
   - /ouestcharlie/2026/08/26/ai-workflow-sort-photos-by-grouping-clusters/
 ---
@@ -26,7 +26,7 @@ or the [Step by Step Install of OuEstCharlie Woof in Claude Desktop]({{ site.bas
 
 **The photo workflow skills**, which come with the Woof plugin (`woof-photo-workflows`):
 if you installed Woof as a plugin, you already have them. Otherwise see
-[Woof plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#install-skill-plugin-optional).
+[Woof plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#woof-plugin).
 
 ## A word on sidecars
 
@@ -58,7 +58,7 @@ Register the library in Woof with the prompt:
 
 ## Set the folder context and invoke the skill
 
-From the AI Assistant (Claude CoWork or VSCode chat), add to the project the library directory on your computer.
+From the AI Assistant (Claude Cowork or VSCode chat), add to the project the library directory on your computer.
 
 Then invoke the skill from the prompt:
 
@@ -158,12 +158,12 @@ When you're finished with the practice folder:
 > Unregister the practice library from Woof.
 
 Then delete the folder itself. Unregistering only tells Woof to stop tracking
-it — your photos stay where they are, which is the behaviour you want given
+it — your photos stay where they are, which is the behaviur you want given
 they were copies of originals you still have.
 
 ## What you've learned
 
 - Biggest groups first: a few days account for most of the work
-- Look at the photos before naming; ask about location and neighbouring days
+- Look at the photos before naming; ask about location and neighboring days
 - Rules for the common case, overrides for exceptions
 - Stopping early is a legitimate outcome

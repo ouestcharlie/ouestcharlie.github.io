@@ -6,7 +6,9 @@
 
 ### Step 1 — Install Woof
 
-Woof needs [uv](https://docs.astral.sh/uv/getting-started/installation/) (on macOS: `brew install uv`). Then, depending on your configuration:
+Woof is started by [uv](https://docs.astral.sh/uv/getting-started/installation/). Claude Desktop ships its own uv and uses it for the Woof desktop extension, so there's nothing to install for the Chat tab. For the plugin, VS Code and other clients, install uv once (on macOS: `brew install uv`).
+
+Then, depending on your configuration:
 
 - **Claude Cowork** (paid plan): install the **Woof plugin**, which also brings the photo workflow skills. In Claude Desktop: **Plugins** › **Add** › **Add marketplace** › `ouestcharlie/ouestcharlie-woof`, then install **woof-photo-workflows**. No configuration file to edit.
 

@@ -46,7 +46,7 @@ or the [Step by Step Install of OuEstCharlie Woof in Claude Desktop]({{ site.bas
 
 **The photo workflow skills** (optional, for the last part), which come with
 the Woof plugin (`woof-photo-workflows`) — see
-[Woof plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#install-skill-plugin-optional).
+[Woof plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#woof-plugin).
 
 ## Set up darktable first
 
