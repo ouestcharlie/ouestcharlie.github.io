@@ -1,8 +1,9 @@
 ---
 layout: post
 title: "Step by Step Install of OuEstCharlie Woof in Claude Desktop"
-description: "Screenshot walkthrough: install the Woof bundle in Claude Desktop, register and index a photo library, run a first search, and fix common install issues."
+description: "Screenshot walkthrough: install Woof in Claude Desktop as a plugin (Cowork) or a desktop extension (Chat), register and index a photo library, run a first search, and fix common install issues."
 date: 2026-05-13
+last_modified_at: 2026-12-07
 image: /assets/ClaudeHowTo/016.png
 categories: [install, how-to]
 redirect_from:
@@ -10,6 +11,8 @@ redirect_from:
 ---
 
 [Woof](https://github.com/ouestcharlie/ouestcharlie-woof/) is the frontend to OuEstCharlie, a modern photo gallery integrated into Claude Desktop (and other AI assistants). Woof is an MCP app: it acts both as a connector between your photo library and Claude, and as a user interface for browsing photos. Metadata flows through Claude while gallery and photo files remain local to your machine.
+
+> Updated in December 2026: Woof now installs as a Claude **plugin**, which brings the server and the photo workflow skills together. Screenshots are from Claude Desktop for macOS, November 2026. Claude's interface changes often, so yours may look slightly different.
 
 ## Security
 
@@ -19,45 +22,95 @@ Woof is a local MCP server connected to Claude via the STDIO protocol. This mean
 
 Woof uses Python for the server, JavaScript for the gallery frontend, and Rust for image processing. Security of the code and dependencies is continuously checked by GitHub. You can check the current status on the [security page of Woof](https://github.com/ouestcharlie/ouestcharlie-woof/security).
 
-## Pre-requisites
+## Prerequisites
 
-You need to [install Claude Desktop on your machine](https://support.claude.com/en/articles/10065433-install-claude-desktop). OuEstCharlie Woof is not compatible with the web version of Claude.
+- **Claude Desktop**: [install it on your machine](https://support.claude.com/en/articles/10065433-install-claude-desktop). Woof runs on your computer, so it doesn't work in the web version of Claude.
+- **uv**: Woof is started by the [uv](https://docs.astral.sh/uv/getting-started/installation/) Python package manager, which you install once. On macOS: `brew install uv`. On first launch, uv downloads Python 3.14 and Woof itself, which can take a minute.
+- **macOS only**: `brew install inih brotli gettext` (required by pyexiv2 at runtime). Linux and Windows need no extra step.
 
-Woof is installed by the [uv](https://docs.astral.sh/uv/) Python package manager, which is normally bundled with Claude Desktop. If you run into issues, see the Troubleshooting section below.
+## Which install for you?
 
-System prerequisites (all install options):
-- **macOS**: `brew install inih brotli gettext` (required by pyexiv2 at runtime)
-- **Linux/Windows**: no extra steps
+Claude Desktop has two places where you can talk to Claude: the **Chat** tab and **Cowork**. A plugin's local server runs in Cowork, not in Chat, and plugins need a paid plan. So the install depends on where you use Woof:
 
-## Install Woof in Claude
+| You use | Your Claude plan | Install |
+|---|---|---|
+| Cowork | Pro and above | **A. Plugin**: Woof and the photo workflow skills |
+| Chat tab | Any, Free included | **B. Desktop extension** (`.mcpb` file): Woof only |
+| Anything, if A or B fails | Any | **C. Configuration file** |
 
-The simplest way to install Woof is through the MCP bundle included in the [Woof releases](https://github.com/ouestcharlie/ouestcharlie-woof/releases): download the latest [{{ site.woof_mcpb_url | split: "/" | last }}]({{ site.woof_mcpb_url }}).
+Pick **one**. Installing Woof twice in the same app connects it twice (see [Check](#check-woof-is-connected-once)).
 
-> Double-click on the downloaded MCP bundle  will fail in latest versions of Claude
+## A. Install the Woof plugin (Cowork)
 
-If double-clicking the `ouestcharlie-woof-x.y.z.mcpb` file does not open Claude, you can install it directly from the Claude Desktop settings by clicking the **Extensions** tab:
+The plugin is published in the `ouestcharlie` marketplace, which is the Woof GitHub repository.
 
-{% include post-image.html src="/assets/ClaudeHowTo/021.png" alt="Select Extension in Claude Desktop Settings" %}
+1. In the left sidebar, open **Plugins** (also in Settings › Plugins).
+2. Click **Add** › **Add marketplace**, and enter `ouestcharlie/ouestcharlie-woof`.
+3. In the marketplace, install **woof-photo-workflows**.
 
-Enable **Advanced Settings**, then click **Install Extension**. In the file browser dialog, select the `ouestcharlie-woof-x.y.z.mcpb` file and follow the install steps described above.
+<!-- TODO screenshot: Plugins › Add › Add marketplace, with ouestcharlie/ouestcharlie-woof -->
+<!-- TODO screenshot: woof-photo-workflows in the marketplace, Install button -->
+
+The plugin is named after its photo workflows, but it carries Woof itself: there is nothing else to install. Claude updates it from the marketplace.
+
+**Without the marketplace**, download [{{ site.woof_plugin_url | split: "/" | last }}]({{ site.woof_plugin_url }}) from the [Woof releases](https://github.com/ouestcharlie/ouestcharlie-woof/releases), then **Plugins** › **Add** › **Upload plugin** and select the file. This copy doesn't update by itself: upload the new file at each release.
+
+<!-- TODO screenshot: Plugins › Add › Upload plugin -->
+
+**If you installed Woof before as a desktop extension**, remove the extension first (Settings › Desktop app › Extensions), then install the plugin.
+
+## B. Install the Woof desktop extension (Chat tab)
+
+1. Download the latest [{{ site.woof_mcpb_url | split: "/" | last }}]({{ site.woof_mcpb_url }}) from the [Woof releases](https://github.com/ouestcharlie/ouestcharlie-woof/releases).
+2. Open **Settings** › **Desktop app** › **Extensions**.
+3. Drag the `.mcpb` file onto the page. Or open **Advanced settings**, click **Install Extension**, and select the file.
+
+{% include post-image.html src="/assets/ClaudeHowTo/021.png" alt="Extensions in Claude Desktop Settings" %}
 
 {% include post-image.html src="/assets/ClaudeHowTo/022.png" alt="Install Extension in Claude Desktop Settings" %}
 
-<!--
-{% include post-image.html src="/assets/ClaudeHowTo/001.png" alt="Open the Woof MCP bundle in Claude Desktop" %}
+<!-- TODO screenshot: refresh 021/022 with Settings › Desktop app › Extensions -->
 
-If Claude is not launched by the double-click, see the section "Alternate bundle install from the Claude settings" below.
-
-Review the dialog and confirm the install by clicking **Install**.
--->
-
-A second confirmation step is required:
+Confirm the install:
 
 {% include post-image.html src="/assets/ClaudeHowTo/002.png" alt="Validate Woof install in Claude Desktop" %}
 
-Once successful, the Woof extension appears as enabled:
+Once installed, the Woof extension appears as enabled:
 
 {% include post-image.html src="/assets/ClaudeHowTo/003.png" alt="Woof extension is enabled in Claude Desktop" %}
+
+**Skills in the Chat tab:** the photo workflow skills come with the plugin (A). Skills from a plugin also load in Chat, but the plugin brings its own copy of Woof into Cowork. If you use both Chat and Cowork, install the plugin for Cowork and the extension for Chat, and expect Woof to be listed under both.
+
+## C. Configuration file (fallback)
+
+If neither A nor B works, for example because your organization blocks extensions:
+
+1. Open **Settings** › **Desktop app** › **Extensions** › **Local MCP servers** › **Edit config**.
+2. Add Woof to `mcpServers`:
+
+```json
+{
+  "mcpServers": {
+    "woof": {
+      "command": "uvx",
+      "args": ["--python", "3.14", "--from", "ouestcharlie-woof@latest", "woof-bridge"]
+    }
+  }
+}
+```
+
+3. Save and restart Claude Desktop.
+
+`@latest` makes uv check for a new Woof release at each start. See also [How to install and first steps with Woof]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#option-b--manual-uvx-configuration).
+
+## Check Woof is connected once
+
+Open **Plugins** and filter on **Connectors**. Woof should be listed **once**. Two entries, for example "Desktop extension" and "Local dev", mean two copies of Woof: remove one. The only exception is a deliberate plugin (A) for Cowork plus extension (B) for Chat.
+
+In **Settings** › **Desktop app** › **Extensions** › **Local MCP servers**, Woof's status should be **Running**.
+
+<!-- TODO screenshot: Plugins page, Connectors filter, Woof listed once -->
+<!-- TODO screenshot: Local MCP servers, Woof Running -->
 
 ## First steps in Claude Desktop
 
@@ -103,14 +156,20 @@ You can now search and browse your library using Claude's prompt for queries, an
 
 ---
 
-## Alternative to bundle install in Claude Desktop
-
-If install based on the bundle (.mcpb file) fails, you will need to edit the developer configuration as explained in the [How to install and first steps with Woof]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#option-b--manual-uvx-configuration).
-
 ## Troubleshooting
 
-If Claude is unable to use the Woof MCP tools, inspect the logs. From **Settings → Developer**, select the Woof logs. A successful install should produce output similar to this screenshot:
+**Woof's tools don't show up.** Open **Settings** › **Desktop app** › **Extensions** › **Local MCP servers**, find Woof and click **View logs**. A successful start produces output similar to this screenshot:
 
 {% include post-image.html src="/assets/ClaudeHowTo/031.png" alt="Woof install logs in Claude Desktop" %}
+
+<!-- TODO screenshot: refresh 031 with Local MCP servers › View logs -->
+
+**"uv" not found, or `spawn uv ENOENT` in the logs.** uv isn't installed, or Claude Desktop doesn't see it: apps started from the Dock don't read your shell profile. Install uv with Homebrew (`brew install uv`) so it is in `/opt/homebrew/bin`, then quit and restart Claude Desktop. With the configuration file (C), you can also replace `uvx` with its full path, as printed by `which uvx` in a terminal.
+
+**The first start times out.** On first launch, uv downloads Python 3.14 and Woof. Wait a minute, then restart Claude Desktop.
+
+**Woof works in Cowork but not in Chat (or the reverse).** Expected with a single install: the plugin (A) serves Cowork, the extension (B) serves Chat. See [Which install for you?](#which-install-for-you).
+
+**Plugins or extensions are greyed out or missing.** On Team and Enterprise plans, administrators can block desktop extensions and local MCP servers. Ask them, or use whichever path they allow.
 
 If your problem remains unsolved after going through this guide, please [file an issue on the Woof GitHub repository](https://github.com/ouestcharlie/ouestcharlie-woof/issues) — include the logs above and a description of what you tried.

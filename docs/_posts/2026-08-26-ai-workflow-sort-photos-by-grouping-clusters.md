@@ -24,8 +24,9 @@ you've had enough. In the process, photo are enriched with descriptions and tags
 [How to install and first steps with Woof]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %})
 or the [Step by Step Install of OuEstCharlie Woof in Claude Desktop]({{ site.baseurl }}{% post_url 2026-05-13-claude-how-to-step-by-step %}). 
 
-**The photo workflow skills**, which come from the `woof-photo-workflows`
-plugin. They are packaged as a plugin in Woof, see also [Install skill plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#install-skill-plugin-optional).
+**The photo workflow skills**, which come with the Woof plugin (`woof-photo-workflows`):
+if you installed Woof as a plugin, you already have them. Otherwise see
+[Woof plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#install-skill-plugin-optional).
 
 ## A word on sidecars
 

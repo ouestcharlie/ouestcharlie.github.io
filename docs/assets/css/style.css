@@ -21,3 +21,30 @@
 .oec-blog-list {
   padding-bottom: 4rem;
 }
+
+/* Screenshot overlay (assets/js/lightbox.js) */
+a.oec-lightbox {
+  cursor: zoom-in;
+}
+.oec-lightbox-dialog {
+  max-width: 95vw;
+  max-height: 95vh;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-out;
+}
+.oec-lightbox-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+.oec-lightbox-dialog img {
+  display: block;
+  max-width: 95vw;
+  max-height: 95vh;
+  object-fit: contain;
+}
+
+/* Screenshot with caption (_includes/post-image.html): caption close to the image */
+.prose .oec-figure img {
+  margin-bottom: 0.25em;
+}

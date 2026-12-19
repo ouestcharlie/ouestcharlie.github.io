@@ -16,11 +16,12 @@ into folders and caption them, without you naming anything.
 
 ## What you need
 
-**Woof, installed in Claude Desktop with license** — see
+**Woof, installed in Claude Desktop (Cowork, paid plan) as a plugin** — see
 [Step by Step Install of OuEstCharlie Woof in Claude Desktop]({{ site.baseurl }}{% post_url 2026-05-13-claude-how-to-step-by-step %}).
 
-**The photo workflow skills**, which come from the `woof-photo-workflows`
-plugin. They are packaged as a plugin in Woof, see also [Install skill plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#install-skill-plugin-optional).
+**The photo workflow skills**, which come with the Woof plugin (`woof-photo-workflows`):
+if you installed Woof as a plugin, you already have them. Otherwise see
+[Woof plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#install-skill-plugin-optional).
 
 **The [Strava MCP Connector](https://support.strava.com/en-us/articles/15401531-strava-mcp-connector)**,
 but only for the very last step, on your own photos. Everything before that

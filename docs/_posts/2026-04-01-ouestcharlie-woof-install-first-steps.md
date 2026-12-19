@@ -1,9 +1,9 @@
 ---
 layout: post
 title: "How to install and first steps with OuEstCharlie Woof"
-description: "Install OuEstCharlie Woof in Claude Desktop, VS Code Copilot or Goose, add the photo workflow skills, then register, index and browse your photo library."
+description: "Install OuEstCharlie Woof as a plugin in Claude Cowork or VS Code Copilot, or manually in Goose and other assistants, then register, index and browse your photo library."
 date: 2026-04-01
-last_modified_at: 2026-09-26
+last_modified_at: 2026-12-07
 image: /assets/screenshot_rockclimbing_preview-landscape_2026-10-14.jpg
 categories: [how-to, install]
 ---
@@ -12,41 +12,73 @@ OuEstCharlie Woof is the photo and video gallery companion to your AI assistant 
 
 Woof runs as a local [MCP](https://modelcontextprotocol.io/) server. It connects to your AI desktop client (Claude Desktop, Goose...) and exposes your photo library as a set of tools.
 
-Woof also provides a plugin containing skills to create workflows in the AI harness.
+Woof comes with three skills: one to search your library and show the photos in the gallery, and two photo workflows that sort and caption a camera roll. The **Woof plugin** brings the server and the skills together.
 
+## Prerequisites
 
-## Option A — Bundle install (recommended but Claude Desktop only)
-
-### Add Woof extension to Claude Desktop
-
-- Download the latest [{{ site.woof_mcpb_url | split: "/" | last }}]({{ site.woof_mcpb_url }}) 
-- Double-click this file or drop it on Claude Desktop. It will prompt you to install Woof in one click — no configuration file to edit.
-
-> **See also the specific post: [Step by Step install of OuEstCharlie Woof in Claude Desktop]({{ site.baseurl }}{% post_url 2026-05-13-claude-how-to-step-by-step %})** 
-
-## Option B — Manual _uvx_ configuration
-
-### Prerequisites
-
-Python packages of OuEstCharlie Woof are managed by [Astral uv](https://docs.astral.sh/uv/getting-started/installation/) and the command `uvx`. uv might be already available on your system.
+Woof is started by [Astral uv](https://docs.astral.sh/uv/getting-started/installation/) (commands `uv` and `uvx`), for every install option below. Install it once; on macOS: `brew install uv`.
 
 System prerequisites (all install options):
 - **macOS**: `brew install inih brotli gettext` (required by pyexiv2 at runtime)
 - **Linux or Windows**: no extra steps
 
+## Option A — Woof plugin (recommended: Claude Cowork, VS Code)
+
+The plugin, named **woof-photo-workflows**, holds Woof and its skills. It is published in the marketplace `ouestcharlie/ouestcharlie-woof` (the Woof GitHub repository).
+
+### Install skill plugin (optional) {#install-skill-plugin-optional}
+
+The skills used to be a separate, optional plugin. They are now in the Woof plugin: installing it below gives you both.
+
+### Claude Desktop (Cowork)
+
+- **Plugins** (left sidebar) › **Add** › **Add marketplace** › `ouestcharlie/ouestcharlie-woof`, then install **woof-photo-workflows**.
+- Or download [{{ site.woof_plugin_url | split: "/" | last }}]({{ site.woof_plugin_url }}) and use **Plugins** › **Add** › **Upload plugin**.
+
+A plugin's server runs in **Cowork**, not in the **Chat** tab, and plugins need a paid Claude plan. For the Chat tab or the Free plan, install the Woof desktop extension instead.
+
+> **See the specific post, with screenshots and both options: [Step by Step install of OuEstCharlie Woof in Claude Desktop]({{ site.baseurl }}{% post_url 2026-05-13-claude-how-to-step-by-step %})**
+
+### VS Code (GitHub Copilot)
+
+VS Code reads Claude plugins, server and skills included:
+1. In the settings, turn on `chat.plugins.enabled`.
+2. From the Command Palette, run **Chat: Manage Plugin Marketplace** (or open **Customizations** › **Plugins** › **Marketplaces**).
+3. Click **Add Marketplace** and enter `ouestcharlie/ouestcharlie-woof`. It is listed under **User**.
+
+{% include post-image.html src="/assets/VSCodeInstall/ChatManagePluginMarketplace.png" alt="The ouestcharlie/ouestcharlie-woof marketplace added in VS Code" %}
+
+{: start="4"}
+4. Click the `ouestcharlie/ouestcharlie-woof` marketplace. **Browse** opens, filtered on it, and lists **woof-photo-workflows**. Click **Install**: adding the marketplace alone installs nothing.
+
+{% include post-image.html src="/assets/VSCodeInstall/BrowseCustomizationOuestCharlie.png" alt="Install the woof-photo-workflows plugin from the ouestcharlie marketplace in VS Code" %}
+
+Check that Woof is running with **MCP: List Servers** from the Command Palette.
+
+**Already installed Woof another way?** Remove that install (desktop extension, configuration file, VS Code `mcp.json` entry) before adding the plugin, or Woof is connected twice.
+
+## Option B — Manual _uvx_ configuration
+
+For Goose, Cursor and other assistants, or if you prefer to configure the server yourself. Every install runs the same command:
+
+```bash
+uvx --python 3.14 --from ouestcharlie-woof@latest woof-bridge
+```
+
+`@latest` makes uv check for a new Woof release at each start; without it, uv may keep running an older cached version.
 
 ### Add Woof MCP to Claude Desktop
 
 > **Reference:** [Getting Started with Local MCP Servers on Claude Desktop](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
 
-Open (or create) `~/Library/Application Support/Claude/claude_desktop_config.json` and add or update `mcpServers`:
+For the Claude Desktop **Chat** tab, prefer the desktop extension (see the [step by step post]({{ site.baseurl }}{% post_url 2026-05-13-claude-how-to-step-by-step %})). If it is blocked, open **Settings** › **Desktop app** › **Extensions** › **Local MCP servers** › **Edit config** and add or update `mcpServers`:
 
 ```json
 {
   "mcpServers": {
     "woof": {
       "command": "uvx",
-      "args": ["--python", "3.14", "--from", "ouestcharlie-woof", "woof-bridge"]
+      "args": ["--python", "3.14", "--from", "ouestcharlie-woof@latest", "woof-bridge"]
     }
   }
 }
@@ -56,7 +88,7 @@ Restart Claude Desktop. Woof will appear as an MCP integration, and the gallery 
 
 ### Add Woof MCP to VS Code (Github Copilot harness)
 
-To install in VS Code:
+Without plugins (i.e. without Option A), install the server alone:
 - From the command Palette (Ctrl+Shift+P or Cmd+Shift+P), select "MCP: Add Server..."
 - Simplest is using "Pip Package" install option
    - Type in the Woof package name: "ouestcharlie-woof"
@@ -73,7 +105,7 @@ The composed configuration should be:
 				"--python",
 				"3.14",
 				"--from",
-				"ouestcharlie-woof",
+				"ouestcharlie-woof@latest",
 				"woof-bridge"
 			],
 			"type": "stdio"
@@ -103,9 +135,11 @@ extensions:
   woof:
     type: stdio
     cmd: uvx
-    args: ["--python", "3.14", "--from", "ouestcharlie-woof", "woof-bridge"]
+    args: ["--python", "3.14", "--from", "ouestcharlie-woof@latest", "woof-bridge"]
     enabled: true
 ```
+
+**Skills in Goose:** Goose reads Agent Skills from `~/.agents/skills/`. Copy the folders in [`plugins/woof-photo-workflows/skills`](https://github.com/ouestcharlie/ouestcharlie-woof/tree/master/plugins/woof-photo-workflows/skills) there.
 
 
 ### Other supported AI Assistants
@@ -113,14 +147,6 @@ extensions:
 Other clients support MCP Apps, for example Codex.
 
 See the [MCP Extension Support Matrix](https://modelcontextprotocol.io/extensions/client-matrix)
-
----
-
-## Install skill plugin (optional)
-
-Woof provides optional skills with workflows, see the Tutorial section below. To install the plugin containing the skills, reference this repository as `ouestcharlie/ouestcharlie-woof`:
-- Claude Desktop, from the Settings > "Plugins" > "Add" at the top-right corner > "Add a market place" > "Add from a repository"
-- VSCode, from the Command Palette > "Chat: Install Plugin from Source"
 
 ---
 
@@ -160,7 +186,7 @@ Once indexing is complete, just ask:
 
 > *"How many photos do I have in Woof?"*
 
-The gallery panel will appear inline in your conversation with matching results.
+The gallery panel will appear inline in your conversation with matching results. With the Woof plugin, requests like these go through its `browse-photos` skill, which looks up the tags, places and dates your library actually uses before searching.
 
 
 

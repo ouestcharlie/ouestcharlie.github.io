@@ -15,6 +15,9 @@ image: /assets/woof_large_850.png
 # Latest Woof bundle (MCPB) for Claude Desktop. The release asset name carries
 # the version, so update this at each Woof release.
 woof_mcpb_url: "https://github.com/ouestcharlie/ouestcharlie-woof/releases/download/v0.17.0/ouestcharlie-woof-0.17.0.mcpb"
+# Latest Woof plugin file (server + skills) for Plugins › Add › Upload plugin.
+# Same release, same rule.
+woof_plugin_url: "https://github.com/ouestcharlie/ouestcharlie-woof/releases/download/v0.17.0/woof-photo-workflows-0.17.0.plugin"
 
 webmaster_verifications:
   google: QijdD5JeZEHGIIQqeqRfpfqpHdSptNb7PUGA_a6DAkY

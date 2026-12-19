@@ -68,7 +68,7 @@ Now that photos are sorted in folders and contain context information, how are t
 
 To overcome those limits of Claude, we have created a companion app, [OuEstCharlie Woof](https://github.com/ouestcharlie/ouestcharlie-woof). Woof is extending Claude by providing instant search on folder names and photo metadata (from headers). It also augments Claude's user interface with grid or single-photo display. The user experience stays consistent with Claude: chat with the AI; it translates your intent into queries to Woof, and displays the result.
 
-Woof is installed as a local Claude connector via a small package bundle. Here are [the step-by-step install instructions]({% post_url 2026-05-13-claude-how-to-step-by-step %}).
+Woof is installed as a Claude plugin, which brings the local server and the photo workflow skills together. Here are [the step-by-step install instructions]({% post_url 2026-05-13-claude-how-to-step-by-step %}).
 
 Once Woof is installed, the first step is the configuration of the gallery root folder:
 
