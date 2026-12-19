@@ -6,20 +6,30 @@
 
 ### Step 1 — Install Woof
 
-The easiest path is a single double-click. Download the latest [{{ site.woof_mcpb_url | split: "/" | last }}]({{ site.woof_mcpb_url }}) and open it. Claude Desktop will prompt you to install Woof in one click — no configuration file to edit, no terminal required.
+Woof is started by [uv](https://docs.astral.sh/uv/getting-started/installation/). Claude Desktop ships its own uv and uses it for the Woof desktop extension, so there's nothing to install for the Chat tab. For the plugin, VS Code and other clients, install uv once (on macOS: `brew install uv`).
 
-If you prefer a manual setup or use a different AI client (ChatGPT Desktop, Goose, VS Code Copilot), add Woof via `uvx`:
+Then, depending on your configuration:
+
+- **Claude Cowork** (paid plan): install the **Woof plugin**, which also brings the photo workflow skills. In Claude Desktop: **Plugins** › **Add** › **Add marketplace** › **Add from a repository** › `ouestcharlie/ouestcharlie-woof` › **Sync**, then install **woof-photo-workflows**. No configuration file to edit.
+
+- **VS Code (GitHub Copilot)**: the same plugin. Turn on `chat.plugins.enabled`, run **Chat: Manage Plugin Marketplace** › **Add Marketplace** › `ouestcharlie/ouestcharlie-woof`, then click that marketplace and install **woof-photo-workflows**.
+
+- **Claude Desktop Chat tab** (any plan, Free included): download the latest [{{ site.woof_mcpb_url | split: "/" | last }}]({{ site.woof_mcpb_url }}) and drag it onto **Settings** › **Desktop app** › **Extensions**.
+
+- **Other AI clients** (Goose, Cursor…): add Woof via `uvx`:
 
 ```json
 {
   "mcpServers": {
     "woof": {
       "command": "uvx",
-      "args": ["--python", "3.14", "--from", "ouestcharlie-woof", "woof-bridge"]
+      "args": ["--python", "3.14", "--from", "ouestcharlie-woof@latest", "woof-bridge"]
     }
   }
 }
 ```
+
+Details for each option: [how to install and first steps]({{ "/2026/04/01/ouestcharlie-woof-install-first-steps/" | relative_url }}).
 
 ### Step 2 — Point Woof at your photos
 

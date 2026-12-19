@@ -9,3 +9,8 @@ group :jekyll_plugins do
   gem "jekyll-sitemap"
   gem "jekyll-redirect-from"
 end
+
+# Quality checks (make check, .github/workflows/checks.yml)
+group :test do
+  gem "html-proofer", "~> 5.0"
+end

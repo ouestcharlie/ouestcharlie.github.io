@@ -3,9 +3,9 @@ layout: post
 title: "AI workflow to sort and enrich photos using your Strava activity log"
 description: "Let Claude match photo timestamps to your Strava hikes, rides and ski tours, then file photos into per-outing folders and caption them in XMP sidecars."
 date: 2026-08-27
-last_modified_at: 2026-08-31
+last_modified_at: 2026-12-19
 image: /assets/Claude+Strava+WoofSkill/woof_claude_strava_activity_log.png
-categories: [tutorial, workflow, CoWork, Strava]
+categories: [tutorial, workflow, Cowork, Strava]
 redirect_from:
   - /ouestcharlie/2026/08/27/ai-workflow-sort-photos-using-strava-activity-log/
 ---
@@ -16,11 +16,12 @@ into folders and caption them, without you naming anything.
 
 ## What you need
 
-**Woof, installed in Claude Desktop with license** — see
+**Woof, installed in Claude Desktop (Cowork, paid plan) as a plugin** — see
 [Step by Step Install of OuEstCharlie Woof in Claude Desktop]({{ site.baseurl }}{% post_url 2026-05-13-claude-how-to-step-by-step %}).
 
-**The photo workflow skills**, which come from the `woof-photo-workflows`
-plugin. They are packaged as a plugin in Woof, see also [Install skill plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#install-skill-plugin-optional).
+**The photo workflow skills**, which come with the Woof plugin (`woof-photo-workflows`):
+if you installed Woof as a plugin, you already have them. Otherwise see
+[Woof plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#woof-plugin).
 
 **The [Strava MCP Connector](https://support.strava.com/en-us/articles/15401531-strava-mcp-connector)**,
 but only for the very last step, on your own photos. Everything before that
@@ -36,14 +37,13 @@ file and point Claude at it instead. Each activity needs a start time, end time,
 name and sport type; distance, elevation and duration only change how the
 caption reads.
 
-
 <video controls width="100%" poster="{{ '/assets/Claude+Strava+WoofSkill/sort-enrich-photos-with-claude-strava-woof.jpg' | relative_url }}">
   <source src="{{ '/assets/Claude+Strava+WoofSkill/sort-enrich-photos-with-claude-strava-woof.mp4' | relative_url }}" type="video/mp4">
 </video>
 
 ## A word on sidecars
 
-The photo will be enriched with descriptions and tags. This metadata lives in **sidecars**. 
+The photo will be enriched with descriptions and tags. This metadata lives in **sidecars**.
 A sidecar is a small text file that sits
 beside each photo. Adding a `.xmp` file next to `skiday1.jpg` doesn't touch
 `skiday1.jpg` itself, which is why this is safe. And because the information
@@ -71,11 +71,11 @@ Register the library in Woof with the prompt:
 
 ## Set the folder context and invoke the skill
 
-From the AI Assistant (Claude CoWork or VSCode chat), add to the project the library directory on your computer.
+From the AI Assistant (Claude Cowork or VS Code chat), add to the project the library directory on your computer.
 
 Then invoke the skill from the prompt:
 
->  /woof-photo-workflows:sort-enrich-photos-strava 
+> /woof-photo-workflows:sort-enrich-photos-strava
 
 It will first ask to index the library, and then start the analysis.
 
@@ -87,7 +87,7 @@ Once it's done, confirm the indexing is complete. The AI assistant will fetch St
 
 ## Answer questions and review plan
 
-Based on the findings in your activity log and the local photos, the AI assistant might ask you questions 
+Based on the findings in your activity log and the local photos, the AI assistant might ask you questions
 to clarify your decisions, including the naming of the folder.
 
 **Commutes should be left out, and you'll be asked.** If you log rides to work
@@ -99,7 +99,7 @@ told.
 
 **Photos just outside the window still count.** People photograph the trailhead
 before starting the watch and the car park after stopping it. A tolerance of
-about 30 minutes catches them. 
+about 30 minutes catches them.
 
 **Most photos won't match, and that's fine.** A camera roll is mostly family and
 home. Around 15% matching is normal. If nearly everything matches, the tolerance
@@ -161,7 +161,7 @@ If nothing matches at all, check the eligibility question from the top of this
 page before blaming your photos. An unconnected activity log looks exactly like
 having no matching activities — both give zero results and no error.
 
-{% include post-image.html src="/assets/screenshot_2026-08-26_ClaudeCoWork_Woof-sort-enrich-strava.jpg" alt="Claude CoWork has correlated the Strava Activity Log with the photos and proposing a plan to sort and enrich photos" %}
+{% include post-image.html src="/assets/screenshot_2026-08-26_ClaudeCoWork_Woof-sort-enrich-strava.jpg" alt="Claude Cowork has correlated the Strava Activity Log with the photos and proposing a plan to sort and enrich photos" %}
 
 ## Tidying up
 
@@ -170,7 +170,7 @@ When you're finished with the practice folder:
 > Unregister the practice library from Woof.
 
 Then delete the folder itself. Unregistering only tells Woof to stop tracking
-it — your photos stay where they are, which is the behaviour you want given
+it — your photos stay where they are, which is the behavior you want given
 they were copies of originals you still have.
 
 ## What you've learned

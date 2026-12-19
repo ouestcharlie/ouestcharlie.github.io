@@ -3,6 +3,7 @@ layout: post
 title: "Woof Is Different From Other Photo MCP Servers"
 description: "How Woof compares with Immich, Apple Photos and Google Photos MCP servers on search, in-chat browsing, credential sharing and metadata editing."
 date: 2026-07-10
+last_modified_at: 2026-12-19
 image: /assets/screenshot_2026-07-10.jpg
 categories: [comparison]
 redirect_from:
@@ -38,7 +39,7 @@ None of them render a live, interactive photo gallery inside the AI conversation
 
 A note on that last column: the two Immich-backed servers need an API key for the user's **own self-hosted** Immich instance — a smaller trust boundary than handing OAuth credentials to a third-party cloud API, even though both count as "a credential the MCP server holds."
 
-Woof can combine many facets (date, rating, dimensions, orientation, tags, GPS, camera make/model/lens, ISO/aperture/shutter/focal length) and textual description. What it doesn't have yet is CLIP-style *visual* semantic search: finding a photo because it looks like a sunset, not because the word "sunset" appears somewhere in its tags or description. More on that below.
+Woof can combine many facets (date, rating, dimensions, aspect ratio (portrait, landscape, panorama), tags, GPS, camera make/model/lens, ISO/aperture/shutter/focal length) and textual description. What it doesn't have yet is CLIP-style *visual* semantic search: finding a photo because it looks like a sunset, not because the word "sunset" appears somewhere in its tags or description. More on that below.
 
 ---
 
@@ -68,9 +69,9 @@ Every fact Woof learns about a photo — tags, ratings, description, GPS, camera
 
 ## Where Woof Still Trails
 
-Woof V1 only supports local and mounted drives. Competitors already run against a real, hosted or self-hosted multi-user server — a legitimate advantage if your library lives there. 
+Woof V1 only supports local and mounted drives. Competitors already run against a real, hosted or self-hosted multi-user server — a legitimate advantage if your library lives there.
 
-While Woof's structured facets and full-text description search cover a lot of ground, it isn't CLIP-style visual semantic search. "Sunset at the beach" only finds something if that language shows up in a tag, a keyword, or the description — most competitors search the actual pixel content of the photo. 
+While Woof's structured facets and full-text description search cover a lot of ground, it isn't CLIP-style visual semantic search. "Sunset at the beach" only finds something if that language shows up in a tag, a keyword, or the description — most competitors search the actual pixel content of the photo.
 
 Also, Woof is not editing the metadata yet: rating, commenting, grouping into albums of tags.
 

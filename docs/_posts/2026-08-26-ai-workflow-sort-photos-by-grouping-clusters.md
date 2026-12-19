@@ -3,9 +3,9 @@ layout: post
 title: "AI workflow to sort and enrich photos by grouping them into clusters"
 description: "Sort a camera roll with an AI workflow: group photos by day, name the biggest clusters first, and save captions and tags to XMP sidecars you approve."
 date: 2026-08-26
-last_modified_at: 2026-08-26
+last_modified_at: 2026-12-19
 image: /assets/screenshot_vscode_2026-10-15.jpg
-categories: [tutorial, workflow, CoWork, VSCode]
+categories: [tutorial, workflow, Cowork, VSCode]
 redirect_from:
   - /ouestcharlie/2026/08/26/ai-workflow-sort-photos-by-grouping-clusters/
 ---
@@ -20,16 +20,17 @@ you've had enough. In the process, photo are enriched with descriptions and tags
 
 ## What you need
 
-**Woof, installed in your Assistant Desktop (Claude Desktop with license, VSCode Chat...)** — see
+**Woof, installed in your Assistant Desktop (Claude Desktop with license, VS Code Chat...)** — see
 [How to install and first steps with Woof]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %})
-or the [Step by Step Install of OuEstCharlie Woof in Claude Desktop]({{ site.baseurl }}{% post_url 2026-05-13-claude-how-to-step-by-step %}). 
+or the [Step by Step Install of OuEstCharlie Woof in Claude Desktop]({{ site.baseurl }}{% post_url 2026-05-13-claude-how-to-step-by-step %}).
 
-**The photo workflow skills**, which come from the `woof-photo-workflows`
-plugin. They are packaged as a plugin in Woof, see also [Install skill plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#install-skill-plugin-optional).
+**The photo workflow skills**, which come with the Woof plugin (`woof-photo-workflows`):
+if you installed Woof as a plugin, you already have them. Otherwise see
+[Woof plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#woof-plugin).
 
 ## A word on sidecars
 
-The photo will be enriched with descriptions and tags. This metadata lives in **sidecars**. 
+The photo will be enriched with descriptions and tags. This metadata lives in **sidecars**.
 A sidecar is a small text file that sits
 beside each photo. Adding a `.xmp` file next to `holiday.jpg` doesn't touch
 `holiday.jpg` itself, which is why this is safe. And because the information
@@ -57,11 +58,11 @@ Register the library in Woof with the prompt:
 
 ## Set the folder context and invoke the skill
 
-From the AI Assistant (Claude CoWork or VSCode chat), add to the project the library directory on your computer.
+From the AI Assistant (Claude Cowork or VS Code chat), add to the project the library directory on your computer.
 
 Then invoke the skill from the prompt:
 
->  /woof-photo-workflows:sort-enrich-photos-interactive-clusters 
+> /woof-photo-workflows:sort-enrich-photos-interactive-clusters
 
 It will first ask to index the library, and then start the analysis.
 
@@ -124,7 +125,7 @@ That's the model: rules for the common case, overrides for everything else.
 Resist adding configuration for a one-off — an override you can read in a plan
 is clearer than a rule you'll have forgotten in a year.
 
-{% include post-image.html src="/assets/screenshot_2026-04-11_vscode_interactive_skill.jpg" alt="Automatically cluster, review in the OuEstCharlie Woof gallery and sort photos from VSCode Chat" %}
+{% include post-image.html src="/assets/screenshot_2026-04-11_vscode_interactive_skill.jpg" alt="Automatically cluster, review in the OuEstCharlie Woof gallery and sort photos from VS Code Chat" %}
 
 ## Review the plan properly
 
@@ -157,12 +158,12 @@ When you're finished with the practice folder:
 > Unregister the practice library from Woof.
 
 Then delete the folder itself. Unregistering only tells Woof to stop tracking
-it — your photos stay where they are, which is the behaviour you want given
+it — your photos stay where they are, which is the behavior you want given
 they were copies of originals you still have.
 
 ## What you've learned
 
 - Biggest groups first: a few days account for most of the work
-- Look at the photos before naming; ask about location and neighbouring days
+- Look at the photos before naming; ask about location and neighboring days
 - Rules for the common case, overrides for exceptions
 - Stopping early is a legitimate outcome

@@ -3,7 +3,7 @@ layout: post
 title: "Search, browse and maintain your darktable library with Woof"
 description: "Search and browse your darktable library in plain language from Claude with Woof. Both tools share the same XMP sidecars: no import, no second catalogue."
 date: 2026-10-20
-last_modified_at: 2026-10-20
+last_modified_at: 2026-12-19
 image: /assets/darktable+Woof/Woof-darktable-lighttable_side-by-side.jpg
 categories: [tutorial, darktable, workflow]
 ---
@@ -44,9 +44,9 @@ tool notices when the other has changed it.
 [How to install and first steps with Woof]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %})
 or the [Step by Step Install of OuEstCharlie Woof in Claude Desktop]({{ site.baseurl }}{% post_url 2026-05-13-claude-how-to-step-by-step %}).
 
-**The photo workflow skills** (optional, for the last part), from the
-`woof-photo-workflows` plugin — see
-[Install skill plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#install-skill-plugin-optional).
+**The photo workflow skills** (optional, for the last part), which come with
+the Woof plugin (`woof-photo-workflows`) — see
+[Woof plugin]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#woof-plugin).
 
 ## Set up darktable first
 

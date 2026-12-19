@@ -1,0 +1,25 @@
+// markdownlint config for the blog (docs/). Run: make check, or
+// npx markdownlint-cli2 (add --fix to correct what can be fixed automatically).
+{
+  "globs": ["docs/**/*.md"],
+  "ignores": ["docs/_site/**", "ouestcharlie.github.io-audit/**"],
+  "config": {
+    "default": true,
+    // Prose: one paragraph per line.
+    "MD013": false,
+    // Jekyll: inline HTML, Liquid includes and front matter instead of an H1.
+    "MD033": false,
+    "MD041": false,
+    // kramdown accepts a list right after a paragraph, and Liquid loops confuse the rule.
+    "MD032": false,
+    // Consecutive notes are written as separate blockquotes on purpose.
+    "MD028": false,
+    // Anchors set with kramdown {: #id} aren't seen; html-proofer checks anchors on the built site.
+    "MD051": false,
+    // Style choices, not errors.
+    "MD049": false,
+    "MD060": false,
+    // Tabs are fine inside code blocks.
+    "MD010": { "code_blocks": false }
+  }
+}

@@ -21,3 +21,65 @@
 .oec-blog-list {
   padding-bottom: 4rem;
 }
+
+/* Screenshot overlay (assets/js/lightbox.js) */
+a.oec-lightbox {
+  cursor: zoom-in;
+}
+.oec-lightbox-dialog {
+  max-width: 95vw;
+  max-height: 95vh;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-out;
+}
+.oec-lightbox-close {
+  position: fixed;
+  top: 0.5rem;
+  right: 0.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.oec-lightbox-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.oec-lightbox-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+.oec-lightbox-dialog img {
+  display: block;
+  max-width: 95vw;
+  max-height: 95vh;
+  object-fit: contain;
+}
+
+/* Screenshot with caption (_includes/post-image.html): caption close to the image */
+.prose .oec-figure img {
+  margin-bottom: 0.25em;
+}
+
+.prose .oec-warning {
+  background-color: #ffe8cc;
+  border-left: 4px solid #f08c00;
+  border-radius: 0.375rem;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  font-style: normal;
+  color: #5c2c00;
+}
+.prose .oec-warning p::before,
+.prose .oec-warning p::after {
+  content: none;
+}
+.prose .oec-warning a {
+  color: inherit;
+}
