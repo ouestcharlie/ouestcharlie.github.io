@@ -34,6 +34,24 @@ a.oec-lightbox {
   background: transparent;
   cursor: zoom-out;
 }
+.oec-lightbox-close {
+  position: fixed;
+  top: 0.5rem;
+  right: 0.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.oec-lightbox-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
 .oec-lightbox-dialog::backdrop {
   background: rgba(0, 0, 0, 0.85);
 }

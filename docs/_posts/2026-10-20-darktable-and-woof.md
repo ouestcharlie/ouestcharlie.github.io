@@ -3,7 +3,7 @@ layout: post
 title: "Search, browse and maintain your darktable library with Woof"
 description: "Search and browse your darktable library in plain language from Claude with Woof. Both tools share the same XMP sidecars: no import, no second catalogue."
 date: 2026-10-20
-last_modified_at: 2026-10-20
+last_modified_at: 2026-12-19
 image: /assets/darktable+Woof/Woof-darktable-lighttable_side-by-side.jpg
 categories: [tutorial, darktable, workflow]
 ---

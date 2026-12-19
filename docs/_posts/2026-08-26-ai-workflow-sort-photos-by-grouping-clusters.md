@@ -3,7 +3,7 @@ layout: post
 title: "AI workflow to sort and enrich photos by grouping them into clusters"
 description: "Sort a camera roll with an AI workflow: group photos by day, name the biggest clusters first, and save captions and tags to XMP sidecars you approve."
 date: 2026-08-26
-last_modified_at: 2026-08-26
+last_modified_at: 2026-12-19
 image: /assets/screenshot_vscode_2026-10-15.jpg
 categories: [tutorial, workflow, Cowork, VSCode]
 redirect_from:
@@ -20,7 +20,7 @@ you've had enough. In the process, photo are enriched with descriptions and tags
 
 ## What you need
 
-**Woof, installed in your Assistant Desktop (Claude Desktop with license, VSCode Chat...)** — see
+**Woof, installed in your Assistant Desktop (Claude Desktop with license, VS Code Chat...)** — see
 [How to install and first steps with Woof]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %})
 or the [Step by Step Install of OuEstCharlie Woof in Claude Desktop]({{ site.baseurl }}{% post_url 2026-05-13-claude-how-to-step-by-step %}). 
 
@@ -58,7 +58,7 @@ Register the library in Woof with the prompt:
 
 ## Set the folder context and invoke the skill
 
-From the AI Assistant (Claude Cowork or VSCode chat), add to the project the library directory on your computer.
+From the AI Assistant (Claude Cowork or VS Code chat), add to the project the library directory on your computer.
 
 Then invoke the skill from the prompt:
 
@@ -125,7 +125,7 @@ That's the model: rules for the common case, overrides for everything else.
 Resist adding configuration for a one-off — an override you can read in a plan
 is clearer than a rule you'll have forgotten in a year.
 
-{% include post-image.html src="/assets/screenshot_2026-04-11_vscode_interactive_skill.jpg" alt="Automatically cluster, review in the OuEstCharlie Woof gallery and sort photos from VSCode Chat" %}
+{% include post-image.html src="/assets/screenshot_2026-04-11_vscode_interactive_skill.jpg" alt="Automatically cluster, review in the OuEstCharlie Woof gallery and sort photos from VS Code Chat" %}
 
 ## Review the plan properly
 
@@ -158,7 +158,7 @@ When you're finished with the practice folder:
 > Unregister the practice library from Woof.
 
 Then delete the folder itself. Unregistering only tells Woof to stop tracking
-it — your photos stay where they are, which is the behaviur you want given
+it — your photos stay where they are, which is the behavior you want given
 they were copies of originals you still have.
 
 ## What you've learned

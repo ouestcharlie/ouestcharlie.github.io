@@ -3,7 +3,7 @@ layout: post
 title: "AI workflow to sort and enrich photos using your Strava activity log"
 description: "Let Claude match photo timestamps to your Strava hikes, rides and ski tours, then file photos into per-outing folders and caption them in XMP sidecars."
 date: 2026-08-27
-last_modified_at: 2026-08-31
+last_modified_at: 2026-12-19
 image: /assets/Claude+Strava+WoofSkill/woof_claude_strava_activity_log.png
 categories: [tutorial, workflow, Cowork, Strava]
 redirect_from:
@@ -72,7 +72,7 @@ Register the library in Woof with the prompt:
 
 ## Set the folder context and invoke the skill
 
-From the AI Assistant (Claude Cowork or VSCode chat), add to the project the library directory on your computer.
+From the AI Assistant (Claude Cowork or VS Code chat), add to the project the library directory on your computer.
 
 Then invoke the skill from the prompt:
 
@@ -171,7 +171,7 @@ When you're finished with the practice folder:
 > Unregister the practice library from Woof.
 
 Then delete the folder itself. Unregistering only tells Woof to stop tracking
-it — your photos stay where they are, which is the behaviour you want given
+it — your photos stay where they are, which is the behavior you want given
 they were copies of originals you still have.
 
 ## What you've learned

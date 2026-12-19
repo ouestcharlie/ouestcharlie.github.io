@@ -3,7 +3,7 @@ layout: post
 title: "How to install and first steps with OuEstCharlie Woof"
 description: "Install OuEstCharlie Woof as a plugin in Claude Cowork or VS Code Copilot, or manually in Goose and other assistants, then register, index and browse your photo library."
 date: 2026-04-01
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-19
 image: /assets/screenshot_rockclimbing_preview-landscape_2026-10-14.jpg
 categories: [how-to, install]
 ---
@@ -28,7 +28,7 @@ The plugin, named **woof-photo-workflows**, holds Woof and its skills. It is pub
 
 ### Claude Desktop (Cowork)
 
-- **Plugins** (left sidebar) › **Add** › **Add marketplace** › `ouestcharlie/ouestcharlie-woof`, then install **woof-photo-workflows**.
+- **Plugins** (left sidebar) › **Add** › **Add marketplace** › **Add from a repository** › `ouestcharlie/ouestcharlie-woof` › **Sync**, then install **woof-photo-workflows**.
 - Or download [{{ site.woof_plugin_url | split: "/" | last }}]({{ site.woof_plugin_url }}) and use **Plugins** › **Add** › **Upload plugin**.
 
 A plugin's server runs in **Cowork**, not in the **Chat** tab, and plugins need a paid Claude plan. For the Chat tab or the Free plan, install the Woof desktop extension instead.
@@ -82,7 +82,7 @@ For the Claude Desktop **Chat** tab, prefer the desktop extension (see the [step
 
 Restart Claude Desktop. Woof will appear as an MCP integration, and the gallery will render as an interactive panel inside your conversation.
 
-### Add Woof MCP to VS Code (Github Copilot harness)
+### Add Woof MCP to VS Code (GitHub Copilot harness)
 
 Without plugins (i.e. without Option A), install the server alone:
 - From the command Palette (Ctrl+Shift+P or Cmd+Shift+P), select "MCP: Add Server..."

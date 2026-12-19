@@ -3,7 +3,7 @@ layout: post
 title: "Step by Step Install of OuEstCharlie Woof in Claude Desktop"
 description: "Screenshot walkthrough: install Woof in Claude Desktop as a plugin (Cowork) or a desktop extension (Chat), register and index a photo library, run a first search, and fix common install issues."
 date: 2026-05-13
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-19
 image: /assets/ClaudeHowTo/016.png
 categories: [install, how-to]
 redirect_from:
@@ -34,7 +34,7 @@ Claude Desktop has two places where you can talk to Claude: the **Chat** tab and
 
 | You use | Your Claude plan | Install |
 |---|---|---|
-| Cowork | Pro and above | **A. Plugin**: Woof and the photo workflow skills |
+| Cowork | Paid plan | **A. Plugin**: Woof and the photo workflow skills |
 | Chat tab | Any, Free included | **B. Desktop extension** (`.mcpb` file): Woof only |
 | Anything, if A or B fails | Any | **C. Configuration file** |
 
@@ -61,6 +61,8 @@ The plugin is named after its photo workflows, but it carries Woof server itself
 
 **If you installed Woof before as a desktop extension**, remove the extension first (Settings › Desktop app › Extensions), then install the plugin.
 
+To check the plugin and its tools, see [Check Woof status and tools - Install option A](#install-option-a-status-tools).
+
 ## B. Install the Woof desktop extension (Chat tab)
 
 1. Download the latest [{{ site.woof_mcpb_url | split: "/" | last }}]({{ site.woof_mcpb_url }}) from the [Woof releases](https://github.com/ouestcharlie/ouestcharlie-woof/releases).
@@ -81,6 +83,8 @@ Once installed, the Woof extension appears as enabled:
 
 **Skills in the Chat tab:** the photo workflow skills come with the plugin (A). Skills from a plugin also load in Chat, but the plugin brings its own copy of Woof into Cowork. If you use both Chat and Cowork, install the plugin for Cowork and the extension for Chat, and expect Woof to be listed under both.
 
+To check that Woof is running and read its logs, see [Check Woof status and log - Install option B and C](#install-option-b-c-status-logs).
+
 ## C. Configuration file (fallback)
 
 If neither A nor B works, for example because your organization blocks extensions:
@@ -88,30 +92,22 @@ If neither A nor B works, for example because your organization blocks extension
 1. Open **Settings** › **Desktop app** › **Extensions** › **Local MCP servers** › **Edit config**.
 2. Add Woof to `mcpServers`:
 
-```json
-{
-  "mcpServers": {
-    "woof": {
-      "command": "uvx",
-      "args": ["--python", "3.14", "--from", "ouestcharlie-woof@latest", "woof-bridge"]
-    }
-  }
-}
-```
+   ```json
+   {
+     "mcpServers": {
+       "woof": {
+         "command": "uvx",
+         "args": ["--python", "3.14", "--from", "ouestcharlie-woof@latest", "woof-bridge"]
+       }
+     }
+   }
+   ```
 
 3. Save and restart Claude Desktop.
 
 `@latest` makes uv check for a new Woof release at each start. See also [How to install and first steps with Woof]({{ site.baseurl }}{% post_url 2026-04-01-ouestcharlie-woof-install-first-steps %}#option-b--manual-uvx-configuration).
 
-## Check Woof is connected once
-
-Open **Plugins** and filter on **Connectors**. Woof should be listed **once**. Two entries, for example "Desktop extension" and "Local dev", mean two copies of Woof: remove one. The only exception is a deliberate plugin (A) for Cowork plus extension (B) for Chat.
-
-In **Settings** › **Desktop app** › **Extensions** › **Local MCP servers**, Woof's status should be **Running**.
-
-{% include post-image.html src="/assets/ClaudeHowTo/ClaudeWrongSettingWoofTwice.png" alt="Wrong setting: Woof installed twice, as a connector and through the plugin" %}
-
-{% include post-image.html src="/assets/ClaudeHowTo/ClaudeWoofExtensionRunning.png" alt="Woof extension is running fine" %}
+To check that Woof is running and read its logs, see [Check Woof status and log - Install option B and C](#install-option-b-c-status-logs).
 
 ## First steps in Claude Desktop
 
@@ -159,11 +155,16 @@ You can now search and browse your library using Claude's prompt for queries, an
 
 ## Troubleshooting
 
-**Woof's tools don't show up.** Open **Settings** › **Desktop app** › **Extensions** › **Local MCP servers**, find Woof and click **View logs**. A successful start produces output similar to this screenshot:
+**Check Woof is connected once**. Open **Plugins** and filter on **Woof**. Woof should be listed **once** as either a Plugin or Connector. Two entries, for example "Desktop extension" and "Woof photo workflows — Connector & skills", mean two copies of Woof: remove one. The only exception is a deliberate plugin (A) for Cowork plus extension (B) for Chat.
+{: #check-woof-is-connected-once}
+
+{% include post-image.html src="/assets/ClaudeHowTo/ClaudeWrongSettingWoofTwice.png" alt="Wrong setting: Woof installed twice, as a connector and through the plugin" %}
+
+**Woof's tools don't show up.** First check Woof's status and Claude's log for your install: [plugin (A)](#install-option-a-status-tools), or [extension (B) and configuration file (C)](#install-option-b-c-status-logs). For Woof's own messages, see [Woof log files](#woof-log-files). With B or C, **View logs** shows output like this screenshot when Woof starts correctly:
 
 {% include post-image.html src="/assets/ClaudeHowTo/ClaudeWoofStartupLogs.png" alt="Woof startup logs in Claude Desktop" %}
 
-**"uv" not found, or `spawn uv ENOENT` in the logs.** With the plugin (A) or the configuration file (C), uv isn't installed, or Claude Desktop doesn't see it: apps started from the Dock don't read your shell profile. Install uv with Homebrew (`brew install uv`) so it is in `/opt/homebrew/bin`, then quit and restart Claude Desktop. With the configuration file (C), you can also replace `uvx` with its full path, as printed by `which uvx` in a terminal.
+**"uv" not found, or `spawn uv ENOENT` or `spawn uvx ENOENT` in the logs.** With the plugin (A) or the configuration file (C), uv isn't installed, or Claude Desktop doesn't see it: apps started from the Dock don't read your shell profile. Install uv with Homebrew (`brew install uv`) so it is in `/opt/homebrew/bin`, then quit and restart Claude Desktop. With the configuration file (C), you can also replace `uvx` with its full path, as printed by `which uvx` in a terminal.
 
 **The first start times out.** On first launch, uv downloads Python 3.14 and Woof. Wait a minute, then restart Claude Desktop.
 
@@ -171,4 +172,62 @@ You can now search and browse your library using Claude's prompt for queries, an
 
 **Plugins or extensions are greyed out or missing.** On Team and Enterprise plans, administrators can block desktop extensions and local MCP servers. Ask them, or use whichever path they allow.
 
-If your problem remains unsolved after going through this guide, please [file an issue on the Woof GitHub repository](https://github.com/ouestcharlie/ouestcharlie-woof/issues) — include the logs above and a description of what you tried.
+### Check Woof status and tools - Install option A {#install-option-a-status-tools}
+
+In the left sidebar, open **Plugins** and select "Woof photo workflows":
+- The status is "Added"
+- The local MCP server is listed
+- The skills are listed
+- The MCP tools are listed in the tab "Permissions"
+
+The plugin has no **View logs** button. Claude Desktop writes when it starts and stops the plugin's server, and any start error such as `spawn uv ENOENT`, to its main log:
+
+| System | Claude log file |
+|---|---|
+| macOS | `~/Library/Logs/Claude/main.log` |
+| Windows | `%APPDATA%\Claude\logs\main.log` |
+
+To see only the Woof lines on macOS, run in a terminal:
+
+```shell
+grep woof-photo-workflows ~/Library/Logs/Claude/main.log
+```
+
+A successful start looks like this:
+
+```
+[LocalMcpServerManager] Connecting to plugin:woof-photo-workflows:ouestcharlie-woof
+[LocalMcpServerManager] Using MCP server command: <path-to-uv-command>/uv ...
+[LocalMcpServerManager] Connected to plugin:woof-photo-workflows:ouestcharlie-woof (<N> tools)
+```
+
+### Check Woof status and log - Install option B and C {#install-option-b-c-status-logs}
+
+In **Settings** › **Desktop app** › **Extensions** › **Local MCP servers**:
+- Woof's status should be **Running**.
+- Click on "View logs" to access server initialization logs
+
+{% include post-image.html src="/assets/ClaudeHowTo/ClaudeWoofExtensionRunning.png" alt="Woof extension is running fine" %}
+
+### Woof log files - All install options {#woof-log-files}
+
+Whatever the install (A, B or C), Woof writes its own log files, separate from Claude's:
+
+| System | Folder |
+|---|---|
+| macOS | `~/Library/Logs/ouestcharlie/` |
+| Windows | `%LOCALAPPDATA%\ouestcharlie\logs\` |
+| Linux | `~/.local/state/ouestcharlie/` (or `$XDG_STATE_HOME/ouestcharlie/` if set) |
+
+In this folder:
+- `woof-bridge.log`: the small process Claude Desktop starts and talks to.
+- `woof.log`: the Woof server itself, shared by all your Claude windows and apps.
+- `wally.log` and `whitebeard.log`: the search and indexing agents Woof starts for your libraries.
+
+If Woof crashes before it can open these files, for example because of a broken Python install, the error is in `woof-spawn.log`: `~/Library/Application Support/ouestcharlie/` on macOS, `%LOCALAPPDATA%\ouestcharlie\ouestcharlie\` on Windows, `~/.config/ouestcharlie/` on Linux.
+
+On macOS, open the folder from a terminal with `open ~/Library/Logs/ouestcharlie`, or in Finder with **Go** › **Go to Folder…**. On Linux, follow a log live with `tail -f ~/.local/state/ouestcharlie/woof.log`.
+
+### File an issue
+
+If your problem remains unsolved after going through this guide, please [file an issue on the Woof GitHub repository](https://github.com/ouestcharlie/ouestcharlie-woof/issues) — include the [Woof log files](#woof-log-files) and a description of what you tried.

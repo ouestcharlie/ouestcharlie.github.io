@@ -10,7 +10,7 @@ Woof is started by [uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 Then, depending on your configuration:
 
-- **Claude Cowork** (paid plan): install the **Woof plugin**, which also brings the photo workflow skills. In Claude Desktop: **Plugins** › **Add** › **Add marketplace** › `ouestcharlie/ouestcharlie-woof`, then install **woof-photo-workflows**. No configuration file to edit.
+- **Claude Cowork** (paid plan): install the **Woof plugin**, which also brings the photo workflow skills. In Claude Desktop: **Plugins** › **Add** › **Add marketplace** › **Add from a repository** › `ouestcharlie/ouestcharlie-woof` › **Sync**, then install **woof-photo-workflows**. No configuration file to edit.
 
 - **VS Code (GitHub Copilot)**: the same plugin. Turn on `chat.plugins.enabled`, run **Chat: Manage Plugin Marketplace** › **Add Marketplace** › `ouestcharlie/ouestcharlie-woof`, then click that marketplace and install **woof-photo-workflows**.
 
